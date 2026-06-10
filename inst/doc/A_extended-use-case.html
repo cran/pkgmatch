@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Example applications</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Example applications</h1>
+
+
+
+<p>This vignette attempts to answer the question of why you should use
+the <code>pkgmatch</code> package, by describing a couple of example
+applications.</p>
+<div id="text-searches-for-r-packages" class="section level2">
+<h2>Text searches for R packages</h2>
+<div id="using-search-engines" class="section level3">
+<h3>Using search engines</h3>
+<p>Anybody wanting an answer to the question, “<em>Is there an R package
+that does that?</em>” will most commonly use a search engine. Here we’ll
+consider the following example search:</p>
+<blockquote>
+<p>R package to return web search engine results into R as strings or
+URLs</p>
+</blockquote>
+<p>Note that there is currently no package which does that, nor is there
+likely to be, because search results are not generally retrievable via
+APIs, and in the rare cases in which they are, they are always
+restricted to authorized access only, and thus require API keys (and
+commonly also payment).</p>
+<p>Given that we expect no direct match, it is then not surprising that
+most search engines will then deliver a <a href="https://duckduckgo.com/?q=R%20package%20to%20return%20web%20search%20engine%20results%20into%20R%20as%20strings%20or%20URLs%20r%20programming">pile
+of links to pages on web <em>scraping</em></a>, even though that word is
+not even part of the search. If you’re lucky, <a href="https://r-pkg.thecoatlessprofessor.com/searcher/">the
+<code>searcher</code> package</a> may appear in the results, although
+that package does not actually return search results (for the reasons
+described above it merely open links in web browsers).</p>
+<p>There is also an R-specific search engine, <a href="https://rseek.org">“rseek.org”</a>, but even that largely fails to
+deliver <a href="https://rseek.org/?q=R%20package%20to%20return%20web%20search%20engine%20results%20in%20R%20as%20strings%20or%20URLs%20">any
+useful results</a>. The first actual package mentioned is <a href="https://cran.r-project.org/package=stringdist">the
+<code>stringdist</code> package</a>, which is in no way related to our
+query (and even then, the link is to the R-journal article describing
+the package, and not the package itself). Finally, GitHub has excellent
+search facilities, and yet searching for our string there simply returns
+<a href="https://github.com/search?q=R%20package%20to%20return%20web%20search%20engine%20results%20into%20R%20as%20strings%20or%20URLs&amp;type=repositories">no
+results matching entire repositories</a>. Although there are huge
+numbers of matches in other aspects, such as code or issues, clicking on
+those produces very little or no useful information in attempting to
+identify repositories matching the search string.</p>
+<p>These search engine results illustrate the general difficulty of
+searching for particular <em>types</em> of result, in our case R
+packages. Search engines are inherently broad and generic, and use
+string comparisons to match outputs to inputs, largely regardless of the
+type of output. This means that search engines are generally poor tools
+for identifying specific kinds of objects or results, and generally
+yield mostly “noise” which must be extensively filtered before the
+desired kinds of objects can be identified and compared.</p>
+<p>In summary:</p>
+<ul>
+<li>Search engine results are general, and require extensive filtering
+to be useful.</li>
+</ul>
+</div>
+<div id="using-language-models" class="section level3">
+<h3>Using language models</h3>
+<p>Many people now use language model interfaces for web searching.
+These use complex language embeddings to match inputs to outputs, and so
+will generally be more likely to return actual R packages as outputs.
+Using a language model interface (such as ‘perplexity.ai’ or similar),
+or “AI” search results for,</p>
+<blockquote>
+<p>R package to return web search engine results into R as strings or
+URLs</p>
+</blockquote>
+<p>will generally return results which include general web-scraping
+packages such as <a href="https://rvest.tidyverse.org">rvest</a>, along
+with more specific packages such as <a href="https://r-pkg.thecoatlessprofessor.com/searcher/">searcher</a> or
+<a href="https://github.com/irfanalidv/GoogleSearchR">googleSearchR</a>.</p>
+<p>A notable limitation of language model results is nevertheless that
+training data are collated regardless of age, and so results may
+frequently include old or obsolete packages (such as <a href="https://github.com/ropensci/RSelenium">RSelenium</a> or <a href="https://github.com/salimk/Rcrawler/">RCrawler</a>). Mis-matches
+may also occur, such as confusion between <a href="https://serpapi.com/">google’s “serp-api” for their search
+engine</a>, and the R package named <a href="https://cran.r-project.org/package=serp">“serp”</a>, which is
+completely unrelated. There are also potential ethical ramifications of
+many large language models, notably including that models capable of
+reproducing code should respect licensing conditions of that code. This
+may prevent models from identifying packages which were not used within
+their training data due to licensing restrictions.</p>
+<p>In summary:</p>
+<ul>
+<li>Language model results may be out-of-date</li>
+<li>Language model results may return false matches</li>
+<li>Language model results may be restricted only to packages with
+appropriate licenses</li>
+</ul>
+</div>
+<div id="using-pkgmatch" class="section level3">
+<h3>Using ‘pkgmatch’</h3>
+<p>Compared to the true generality of web search engines or language
+model interfaces, <code>pkgmatch</code> is very restricted in scope, but
+it overcomes some of the limitations described above because:</p>
+<ul>
+<li>Results are always and only the names of R packages matching input
+queries</li>
+<li>Results are always up-to-date</li>
+<li><code>pkgmatch</code> can return names of any package with a
+CRAN-compliant license</li>
+</ul>
+<p>Now let’s look at how it responds to the same input query used
+above:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>text <span class="ot">&lt;-</span> <span class="st">&quot;R package to return web search engine results into R as strings or URLs&quot;</span></span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>pkgmatch<span class="sc">::</span><span class="fu">pkgmatch_similar_pkgs</span> (text, <span class="at">corpus =</span> <span class="st">&quot;cran&quot;</span>)</span></code></pre></div>
+<pre><code>#&gt; [1] &quot;rjsoncons&quot;   &quot;RWsearch&quot;    &quot;readMDTable&quot; &quot;urltools&quot;    &quot;rigigbio&quot;</code></pre>
+<p>Of those top five matches the <a href="https://cran.r-project.org/package=RWsearch"><code>RWsearch</code>
+package</a> is directly related, while most of the others offer
+search-like functionality in specific domains, or other URL-related
+functionality. (And the <a href="https://github.com/mtmorgan/rjsoncons">‘rjsoncons’ package</a> is
+not clearly related to our search term, but does provide a wealth of
+functions related to querying and extraction.)</p>
+</div>
+</div>
+<div id="searches-based-on-entire-packages" class="section level2">
+<h2>Searches based on entire packages</h2>
+<p>Entire packages can also be used as input to <code>pkgmatch</code>
+functions. The simplest way to do this is to submit the name of an
+installed package, like this:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>pkgs <span class="ot">&lt;-</span> <span class="fu">pkgmatch_similar_pkgs</span> (<span class="st">&quot;crul&quot;</span>, <span class="at">corpus =</span> <span class="st">&quot;cran&quot;</span>)</span></code></pre></div>
+<p><code>pkgmatch</code> extracts all text from the nominated packages
+and uses this to generate two sets of inverse document frequencies: both
+of all package text including long-form documentation, and of package
+descriptions only. Matches with other packages are based on combinations
+of matches with these two data sets. The above call yields this
+result:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>pkgs</span></code></pre></div>
+<pre><code>#&gt; [1] &quot;crul&quot;   &quot;vcr&quot;    &quot;curl&quot;   &quot;gargle&quot; &quot;civis&quot;</code></pre>
+<p>Finally, the ability to pass entire packages to <a href="https://docs.ropensci.org/pkgmatch/reference/pkgmatch_similar_pkgs.html">the
+<code>pkgmatch_similar_pkgs()</code> function</a> reflects the original
+motivation for this package, which is to provide a useful tool for <a href="https://ropensci.org/software-review/">rOpenSci’s software peer
+review process</a>, through enabling editors to easily assess similarity
+of new submissions with all previous rOpenSci packages.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
